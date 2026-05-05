@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CITAM Kenya – Flood Relief Fund</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c8962b;
+      --gold-light: #f0c04a;
+      --deep: #0a1628;
+      --navy: #112244;
+      --navy2: #1a3260;
+      --red: #c0392b;
+      --cream: #fdf6e3;
+      --text: #e8e0d0;
+      --muted: #8fa3b8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(200,150,43,0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo .cross {
+      width: 36px; height: 36px;
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .cross::before, .nav-logo .cross::after {
+      content: ''; position: absolute; background: var(--gold); border-radius: 2px;
+    }
+    .nav-logo .cross::before { width: 6px; height: 36px; }
+    .nav-logo .cross::after  { width: 36px; height: 6px; }
+    .nav-logo span {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--gold); letter-spacing: 2px;
+    }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color .3s; }
+    nav ul a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--deep);
+      border: none; padding: 10px 24px; border-radius: 4px;
+      font-weight: 700; cursor: pointer; font-size: 0.85rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      transition: background .3s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(to bottom, rgba(10,22,40,0.7) 0%, rgba(10,22,40,0.85) 60%, var(--deep) 100%),
+        url('https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=1400&q=80') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 100px 5% 60px;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(192,57,43,0.15);
+      border: 1px solid var(--red);
+      color: #e74c3c;
+      padding: 6px 18px; border-radius: 30px;
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: pulse-badge 2s infinite;
+    }
+    @keyframes pulse-badge {
+      0%,100%{ box-shadow: 0 0 0 0 rgba(192,57,43,0.4); }
+      50%    { box-shadow: 0 0 0 10px rgba(192,57,43,0); }
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 620px; margin: 0 auto 40px;
+      font-size: 1.1rem; color: var(--muted); line-height: 1.7; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--deep);
+      padding: 16px 40px; border-radius: 4px; border: none;
+      font-weight: 700; font-size: 1rem; cursor: pointer; letter-spacing: 1px;
+      transition: all .3s; text-transform: uppercase;
+      animation: fadeUp .7s ease both;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(200,150,43,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      padding: 16px 40px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.3);
+      font-weight: 400; font-size: 1rem; cursor: pointer; letter-spacing: 1px;
+      transition: all .3s; text-transform: uppercase;
+      animation: fadeUp .9s ease both;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(30px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--red);
+      padding: 12px 0; overflow: hidden;
+    }
+    .ticker-inner {
+      display: flex; gap: 60px;
+      white-space: nowrap;
+      animation: scroll-ticker 25s linear infinite;
+    }
+    .ticker-inner span {
+      font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase;
+      color: #fff; font-weight: 700;
+    }
+    .ticker-inner span::before { content: '✦ '; color: rgba(255,255,255,0.6); }
+    @keyframes scroll-ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 1px; background: rgba(200,150,43,0.1);
+      border-top: 1px solid rgba(200,150,43,0.15);
+      border-bottom: 1px solid rgba(200,150,43,0.15);
+    }
+    .stat-box {
+      padding: 40px 30px; text-align: center;
+      background: var(--deep);
+    }
+    .stat-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem; color: var(--gold); font-weight: 900;
+      display: block; line-height: 1;
+    }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 80px 5%; }
+    .section-label {
+      font-size: 0.75rem; color: var(--gold); letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      line-height: 1.2; color: #fff; margin-bottom: 16px;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 600px; font-weight: 300; }
+    .divider { width: 50px; height: 3px; background: var(--gold); margin: 20px 0 40px; }
+
+    /* ── ABOUT ── */
+    .about { background: var(--navy); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img {
+      position: relative; border-radius: 6px; overflow: hidden;
+    }
+    .about-img img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .about-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(200,150,43,0.2), transparent);
+    }
+    .about-img .citam-seal {
+      position: absolute; bottom: 20px; left: 20px;
+      background: rgba(10,22,40,0.9);
+      border: 1px solid var(--gold);
+      padding: 12px 20px; border-radius: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; color: var(--gold); z-index: 1;
+    }
+    .about-list { list-style: none; margin-top: 20px; }
+    .about-list li {
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 12px; color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .about-list li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; }
+
+    /* ── DONATION FORM ── */
+    .donate-section { background: var(--deep); }
+    .donate-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+    .impact-cards { display: flex; flex-direction: column; gap: 16px; }
+    .impact-card {
+      background: var(--navy);
+      border: 1px solid rgba(200,150,43,0.15);
+      border-radius: 6px; padding: 24px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: border-color .3s;
+    }
+    .impact-card:hover { border-color: var(--gold); }
+    .impact-card .icon {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(200,150,43,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .impact-card h4 { font-family: 'Playfair Display', serif; color: #fff; margin-bottom: 6px; }
+    .impact-card p  { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+    /* form */
+    .form-card {
+      background: var(--navy);
+      border: 1px solid rgba(200,150,43,0.2);
+      border-radius: 8px; padding: 40px;
+    }
+    .form-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: #fff; margin-bottom: 8px;
+    }
+    .form-card .form-sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 30px; }
+
+    .amount-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px;
+    }
+    .amt-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); padding: 14px 10px;
+      border-radius: 4px; cursor: pointer; text-align: center;
+      font-size: 0.95rem; transition: all .25s;
+    }
+    .amt-btn:hover, .amt-btn.active {
+      background: rgba(200,150,43,0.15);
+      border-color: var(--gold); color: var(--gold);
+    }
+    .amt-btn small { display: block; font-size: 0.7rem; color: var(--muted); margin-top: 3px; }
+
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+    input, select {
+      width: 100%; background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text); padding: 14px 16px; border-radius: 4px;
+      font-size: 0.95rem; font-family: 'Lato', sans-serif;
+      transition: border-color .25s;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold); }
+    input::placeholder { color: rgba(232,224,208,0.3); }
+    select option { background: var(--navy2); }
+
+    .payment-methods {
+      display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .pay-btn {
+      flex: 1; min-width: 100px; padding: 12px 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      border-radius: 4px; cursor: pointer; text-align: center;
+      color: var(--muted); font-size: 0.85rem; transition: all .25s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .pay-btn:hover, .pay-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(200,150,43,0.08); }
+
+    .donate-btn {
+      width: 100%; background: var(--gold); color: var(--deep);
+      border: none; padding: 18px; border-radius: 4px;
+      font-family: 'Lato', sans-serif; font-weight: 700;
+      font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+      cursor: pointer; transition: all .3s; margin-top: 8px;
+    }
+    .donate-btn:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(200,150,43,0.3); }
+
+    .trust-row {
+      display: flex; gap: 16px; margin-top: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .trust-item { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+    .trust-item::before { content: '🔒'; font-size: 0.8rem; }
+
+    /* ── BRANCHES ── */
+    .branches { background: var(--navy); }
+    .branches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 16px; margin-top: 10px; }
+    .branch-card {
+      background: var(--navy2);
+      border: 1px solid rgba(200,150,43,0.1);
+      border-radius: 6px; padding: 24px;
+      transition: border-color .3s, transform .3s;
+    }
+    .branch-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .branch-card h4 { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 8px; }
+    .branch-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── PROGRESS ── */
+    .progress-section { background: var(--deep); }
+    .progress-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 50px; height: 14px; overflow: hidden; margin: 12px 0 8px; }
+    .progress-bar {
+      height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 50px; transition: width 1.5s ease;
+    }
+    .prog-labels { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+    .prog-labels strong { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060f1e;
+      border-top: 1px solid rgba(200,150,43,0.15);
+      padding: 50px 5% 30px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    footer h5 { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    footer p, footer a { color: var(--muted); font-size: 0.88rem; line-height: 1.7; text-decoration: none; display: block; margin-bottom: 6px; }
+    footer a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: gap; gap: 12px; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(143,163,184,0.5); }
+
+    /* ── SUCCESS MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(5,12,25,0.92); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .modal {
+      background: var(--navy);
+      border: 1px solid var(--gold);
+      border-radius: 10px; padding: 50px 40px; max-width: 480px; width: 90%; text-align: center;
+      animation: slideUp .4s ease;
+    }
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+    .modal .check {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: rgba(200,150,43,0.12); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 24px;
+    }
+    .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #fff; margin-bottom: 12px; }
+    .modal p { color: var(--muted); line-height: 1.6; margin-bottom: 24px; }
+    .modal button { background: var(--gold); color: var(--deep); border: none; padding: 14px 36px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 0.9rem; letter-spacing: 1px; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      nav ul { display: none; }
+      .about-grid, .donate-grid, .footer-grid { grid-template-columns: 1fr; }
+      .about-img img { height: 250px; }
+      .amount-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="cross"></div>
+    <span>CITAM Kenya</span>
+  </div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#donate">Donate</a></li>
+    <li><a href="#branches">Churches</a></li>
+    <li><a href="#progress">Impact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollToDonate()">Give Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-badge">🚨 Emergency Relief — Active Crisis</div>
+    <h1>
+      Standing With Kenya's<br/><span>Flood Victims</span>
+    </h1>
+    <p>CITAM churches across Kenya are mobilising resources to bring food, shelter, clean water, and medical aid to thousands of Kenyans displaced by devastating floods.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToDonate()">Donate Now</button>
+      <button class="btn-outline" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Learn More</button>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="tickerContent"></div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-box"><span class="num">45,000+</span><div class="lbl">People Displaced</div></div>
+  <div class="stat-box"><span class="num">18</span><div class="lbl">Counties Affected</div></div>
+  <div class="stat-box"><span class="num">62</span><div class="lbl">CITAM Branches</div></div>
+  <div class="stat-box"><span class="num">KSh 12M+</span><div class="lbl">Target Relief Fund</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Christ Is The Answer Ministries</h2>
+      <div class="divider"></div>
+      <p class="section-sub">CITAM is one of Kenya's largest evangelical church networks, with over 62 congregations nationwide. In times of national crisis, we mobilise the Body of Christ to serve those most in need.</p>
+      <ul class="about-list">
+        <li>Over 60 years of ministry in Kenya</li>
+        <li>62 branches across major towns and counties</li>
+        <li>Transparent fund management & public accountability</li>
+        <li>Direct distribution to affected families</li>
+        <li>Partnered with Red Cross Kenya & county governments</li>
+      </ul>
+    </div>
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=700&q=80" alt="Community aid"/>
+      <div class="citam-seal">CITAM — Est. 1959</div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section class="section donate-section" id="donate">
+  <div class="donate-grid">
+    <div>
+      <div class="section-label">Your Impact</div>
+      <h2 class="section-title">Every Shilling Saves a Life</h2>
+      <div class="divider"></div>
+      <div class="impact-cards">
+        <div class="impact-card">
+          <div class="icon">🍚</div>
+          <div>
+            <h4>KSh 1,000 – Food Package</h4>
+            <p>Provides a family of 4 with a week's worth of staple food including unga, rice, beans and cooking oil.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="icon">🏕️</div>
+          <div>
+            <h4>KSh 3,500 – Emergency Shelter</h4>
+            <p>Covers one emergency tarpaulin shelter kit to protect a family from rain and cold nights.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="icon">💧</div>
+          <div>
+            <h4>KSh 2,000 – Clean Water</h4>
+            <p>Supplies clean drinking water for 10 people for an entire month via purification tablets and containers.</p>
+          </div>
+        </div>
+        <div class="impact-card">
+          <div class="icon">🏥</div>
+          <div>
+            <h4>KSh 5,000 – Medical Aid</h4>
+            <p>Funds one emergency medical consultation and basic medication for a flood-affected person.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card" id="donateForm">
+      <h3>Make a Donation</h3>
+      <p class="form-sub">Secure, transparent giving through CITAM's verified relief account.</p>
+
+      <div class="amount-grid" id="amountGrid">
+        <button class="amt-btn" data-amount="500">KSh 500<small>Small gift</small></button>
+        <button class="amt-btn active" data-amount="1000">KSh 1,000<small>Food pack</small></button>
+        <button class="amt-btn" data-amount="2000">KSh 2,000<small>Water</small></button>
+        <button class="amt-btn" data-amount="3500">KSh 3,500<small>Shelter</small></button>
+        <button class="amt-btn" data-amount="5000">KSh 5,000<small>Medical</small></button>
+        <button class="amt-btn" data-amount="custom">Custom<small>Any amount</small></button>
+      </div>
+
+      <div class="form-group" id="customAmountWrap" style="display:none">
+        <label>Enter Amount (KSh)</label>
+        <input type="number" id="customAmount" placeholder="e.g. 7500" min="100"/>
+      </div>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="donorName" placeholder="e.g. John Kamau"/>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="donorEmail" placeholder="john@email.com"/>
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="donorPhone" placeholder="e.g. 0712 345 678"/>
+      </div>
+
+      <div class="form-group">
+        <label>Nearest CITAM Branch</label>
+        <select id="donorBranch">
+          <option value="">— Select a branch —</option>
+          <option>CITAM Valley Road, Nairobi</option>
+          <option>CITAM Woodlands, Nairobi</option>
+          <option>CITAM Karen, Nairobi</option>
+          <option>CITAM Ngong Road, Nairobi</option>
+          <option>CITAM Parklands, Nairobi</option>
+          <option>CITAM Thika Road, Nairobi</option>
+          <option>CITAM Athi River</option>
+          <option>CITAM Nakuru</option>
+          <option>CITAM Kisumu</option>
+          <option>CITAM Mombasa</option>
+          <option>CITAM Eldoret</option>
+          <option>CITAM Meru</option>
+          <option>Other Branch</option>
+        </select>
+      </div>
+
+      <label style="margin-bottom:10px">📱 M-Pesa Payment — Send to Either Number Below</label>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px">
+        <!-- Recipient 1 -->
+        <div style="background:rgba(200,150,43,0.07);border:1px solid rgba(200,150,43,0.3);border-radius:6px;padding:18px 20px;">
+          <div style="font-size:0.72rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Recipient 1</div>
+          <div style="color:#fff;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:4px">Apostle Dkt. Dennis Kamau</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span style="font-size:1.35rem;font-weight:700;color:var(--gold);letter-spacing:2px">0769 014 233</span>
+            <button onclick="copyNumber('0769014233',this)" style="background:rgba(200,150,43,0.15);border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;transition:all .25s">Copy</button>
+          </div>
+        </div>
+        <!-- Recipient 2 -->
+        <div style="background:rgba(200,150,43,0.07);border:1px solid rgba(200,150,43,0.3);border-radius:6px;padding:18px 20px;">
+          <div style="font-size:0.72rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">Recipient 2</div>
+          <div style="color:#fff;font-family:'Playfair Display',serif;font-size:1.05rem;margin-bottom:4px">Reverend Amb. Genson Nyaga</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+            <span style="font-size:1.35rem;font-weight:700;color:var(--gold);letter-spacing:2px">0716 436 976</span>
+            <button onclick="copyNumber('0716436976',this)" style="background:rgba(200,150,43,0.15);border:1px solid var(--gold);color:var(--gold);padding:6px 14px;border-radius:4px;cursor:pointer;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;transition:all .25s">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:0.8rem;color:var(--muted);margin-bottom:18px;padding:12px 16px;background:rgba(255,255,255,0.03);border-radius:4px;border-left:3px solid var(--gold)">
+        ℹ️ Open <strong style="color:#fff">M-Pesa</strong> → <em>Send Money</em> → Enter number above → Enter amount → Use your name as reference.
+      </div>
+
+      <button class="donate-btn" onclick="submitDonation()">Complete Donation</button>
+
+      <div class="trust-row">
+        <span class="trust-item">256-bit Encryption</span>
+        <span class="trust-item">Verified NGO</span>
+        <span class="trust-item">Public Reports</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<section class="section progress-section" id="progress">
+  <div class="section-label">Fundraising Progress</div>
+  <h2 class="section-title">Together We're Making a Difference</h2>
+  <div class="divider"></div>
+
+  <div style="max-width:700px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+      <span style="color:#fff;font-family:'Playfair Display',serif;font-size:1.5rem">KSh 7,840,000</span>
+      <span style="color:var(--gold);font-weight:700">65%</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+    <div class="prog-labels"><span>Raised so far</span><strong>Goal: KSh 12,000,000</strong></div>
+    <p style="margin-top:24px;color:var(--muted);font-size:0.9rem">Donations received from 3,240 generous Kenyans and diaspora supporters. Funds distributed via verified CITAM relief committees in affected counties including Kisumu, Tana River, Garissa, Kilifi, Mombasa, Narok, and Trans Nzoia.</p>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section class="section branches" id="branches">
+  <div class="section-label">Our Network</div>
+  <h2 class="section-title">Key CITAM Branches</h2>
+  <div class="divider"></div>
+  <div class="branches-grid">
+    <div class="branch-card"><h4>Valley Road</h4><p>Nairobi CBD — Headquarters & main coordination centre for relief operations.</p></div>
+    <div class="branch-card"><h4>Karen</h4><p>Karen, Nairobi — Coordinating food & medical supply logistics for Rift Valley.</p></div>
+    <div class="branch-card"><h4>Kisumu</h4><p>Kisumu County — Frontline branch serving flood-affected families in Nyanza region.</p></div>
+    <div class="branch-card"><h4>Mombasa</h4><p>Mombasa County — Relief distribution across the Coast region and Kilifi corridor.</p></div>
+    <div class="branch-card"><h4>Nakuru</h4><p>Nakuru City — Serving Rift Valley counties including Narok and Baringo.</p></div>
+    <div class="branch-card"><h4>Eldoret</h4><p>Uasin Gishu — Supporting Trans Nzoia, Nandi and West Pokot affected families.</p></div>
+    <div class="branch-card"><h4>Meru</h4><p>Meru County — Coordinating Eastern region relief including Tharaka Nithi.</p></div>
+    <div class="branch-card"><h4>Thika Road</h4><p>Nairobi — Receiving and sorting donated goods for upcountry distribution.</p></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <div class="cross" style="transform:scale(0.7);transform-origin:left"></div>
+        <span style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem">CITAM Kenya</span>
+      </div>
+      <p>Christ Is The Answer Ministries — serving Kenya since 1959. In crisis, in hope, in faith — we rise together.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <a href="#about">About CITAM</a>
+      <a href="#donate">Donate Now</a>
+      <a href="#branches">Our Branches</a>
+      <a href="#progress">Relief Impact</a>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>📍 CITAM Valley Road, Nairobi</p>
+      <p>📞 +254 020 272 0024</p>
+      <p>✉️ relief@citam.org</p>
+      <p>🌐 www.citam.org</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Christ Is The Answer Ministries — CITAM Kenya. All rights reserved.</p>
+    <p>Reg. No. OP.218/051/2004/0022 | Non-Profit Organisation</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="check">✓</div>
+    <h3>God Bless You!</h3>
+    <p>Your donation has been received. A confirmation will be sent to your email. <strong style="color:var(--gold)">CITAM's flood relief team</strong> will put your gift to work immediately.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  // Amount buttons
+  const amtBtns = document.querySelectorAll('#amountGrid .amt-btn');
+  const customWrap = document.getElementById('customAmountWrap');
+  let selectedAmount = 1000;
+  amtBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      amtBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (btn.dataset.amount === 'custom') {
+        customWrap.style.display = 'block';
+        selectedAmount = null;
+      } else {
+        customWrap.style.display = 'none';
+        selectedAmount = parseInt(btn.dataset.amount);
+      }
+    });
+  });
+
+  // Copy M-Pesa number
+  function copyNumber(num, btn) {
+    navigator.clipboard.writeText(num).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copied!';
+      btn.style.background = 'rgba(200,150,43,0.35)';
+      setTimeout(() => { btn.textContent = orig; btn.style.background = 'rgba(200,150,43,0.15)'; }, 2000);
+    });
+  }
+
+  // Ticker
+  const msgs = [
+    'Flood relief active across 18 counties',
+    '3,240 donors have given so far',
+    'Food distribution in Kisumu & Tana River',
+    'Medical camps in Garissa & Kilifi',
+    'KSh 7.8M raised toward KSh 12M goal',
+    'Shelters erected for 1,200 families',
+    'Join CITAM — together we rebuild Kenya',
+  ];
+  const doubled = [...msgs, ...msgs];
+  document.getElementById('tickerContent').innerHTML =
+    doubled.map(m => `<span>${m}</span>`).join('');
+
+  // Progress bar
+  setTimeout(() => {
+    document.getElementById('progressBar').style.width = '65%';
+  }, 400);
+
+  // Scroll helper
+  function scrollToDonate() {
+    document.getElementById('donate').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Submit
+  function submitDonation() {
+    const name  = document.getElementById('donorName').value.trim();
+    const email = document.getElementById('donorEmail').value.trim();
+    const phone = document.getElementById('donorPhone').value.trim();
+    const customAmt = document.getElementById('customAmount').value;
+    const amount = selectedAmount || parseInt(customAmt);
+    if (!name || !email || !phone) { alert('Please fill in your name, email, and phone number.'); return; }
+    if (!amount || amount < 100) { alert('Please select or enter a valid donation amount (minimum KSh 100).'); return; }
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+    document.getElementById('donorName').value = '';
+    document.getElementById('donorEmail').value = '';
+    document.getElementById('donorPhone').value = '';
+    document.getElementById('customAmount').value = '';
+    customWrap.style.display = 'none';
+    amtBtns.forEach(b => b.classList.remove('active'));
+    document.querySelector('[data-amount="1000"]').classList.add('active');
+    selectedAmount = 1000;
+  }
+</script>
+</body>
+</html>
